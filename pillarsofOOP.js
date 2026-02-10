@@ -83,76 +83,185 @@ const subinObj = {
 
 // ==================================================================
 
+// === Abstraction #1===
+
+// class Living {
+//   constructor(name, add) {
+//     this.name = name;
+//     this.add = add;
+//     if (new.target === Living) {
+//       throw new Error("Cannot instantiate an abstract class directly");
+//     }
+//   }
+
+//   bio() {
+//     return `This is ${this.name}, I am from ${this.add}.`;
+//   }
+// }
+
+// class Person extends Living {
+//   constructor(obj) {
+//     // super // method to pass the data from child class to parent
+//     super(obj.name, obj.add);
+//     this.career = obj.career;
+//   }
+
+//   job() {
+//     return `I work as a ${this.career}.`;
+//   }
+// }
+
+// const p1 = {
+//   name: "Subin",
+//   add: "Nayabazar",
+//   career: "Soft. Engineer",
+// };
+
+// const p1Info = new Person(p1);
+
+// console.log(p1Info.bio());
+
+// const p1Obj = new Living("Subin", "Nayabazar");
+
+// console.log(p1Obj.bio());
+
+// ==================================================================
+
 // === Inheritance ===
 
-class Living {
-  constructor(name, add) {
-    this.name = name;
-    this.add = add;
-  }
+// class Living {
+//   constructor(name, add) {
+//     this.name = name;
+//     this.add = add;
+//   }
 
-  bio() {
-    return `This is ${this.name}, I am from ${this.add}.`;
-  }
-}
+//   bio() {
+//     return `This is ${this.name}, I am from ${this.add}.`;
+//   }
+// }
 
-class Person extends Living {
-  constructor(obj) {
-    // super // method to pass the data from child class to parent
-    super(obj.name, obj.add);
-    this.career = obj.career;
-  }
+// class Person extends Living {
+//   constructor(obj) {
+//     // super // method to pass the data from child class to parent
+//     super(obj.name, obj.add);
+//     this.career = obj.career;
+//   }
 
-  job() {
-    return `I work as a ${this.career}.`;
-  }
-}
+//   job() {
+//     return `I work as a ${this.career}.`;
+//   }
+// }
 
-const p1 = {
-  name: "Subin",
-  add: "Nayabazar",
-  career: "Soft. Engineer",
-};
+// const p1 = {
+//   name: "Subin",
+//   add: "Nayabazar",
+//   career: "Soft. Engineer",
+// };
 
-const p2 = {
-  name: "Sam",
-  add: "Dhalko",
-  career: "Civil Engineer",
-};
+// const p2 = {
+//   name: "Sam",
+//   add: "Dhalko",
+//   career: "Civil Engineer",
+// };
 
-const p3 = {
-  name: "Spike",
-  add: "Khusibu",
-  career: "Doctor",
-};
+// const p3 = {
+//   name: "Spike",
+//   add: "Khusibu",
+//   career: "Doctor",
+// };
 
-const p1Info = new Person(p1);
+// const p1Info = new Person(p1);
 
-console.log(p1Info.job());
+// console.log(p1Info.job());
 
-class Animal extends Living {
-  constructor(obj) {
-    super(obj.name, obj.add);
-    this.strength = obj.strength;
-  }
+// class Animal extends Living {
+//   constructor(obj) {
+//     super(obj.name, obj.add);
+//     this.strength = obj.strength;
+//   }
 
-  pow() {
-    return `${this.name} can ${this.strength}.`;
-  }
-}
+//   pow() {
+//     return `${this.name} can ${this.strength}.`;
+//   }
+// }
 
-const monkey1 = {
-  name: "Monkey",
-  add: "Dhalko",
-  strength: "jump 10m between trees",
-};
+// const monkey1 = {
+//   name: "Monkey",
+//   add: "Dhalko",
+//   strength: "jump 10m between trees",
+// };
 
-const animalInfo = new Animal(monkey1);
+// const animalInfo = new Animal(monkey1);
 
-console.log(animalInfo.pow());
+// console.log(animalInfo.pow());
 
 // ==================================================================
 
 // === Polymorphism ===
+
+// class Living {
+//   constructor(name, add) {
+//     this.name = name;
+//     this.add = add;
+//   }
+
+//   bio() {
+//     return `This is ${this.name}, I am from ${this.add}.`;
+//   }
+// }
+
+// class Person extends Living {
+//   constructor(obj) {
+//     // super // method to pass the data from child class to parent
+//     super(obj.name, obj.add);
+//     this.career = obj.career;
+//   }
+
+//   job() {
+//     return `I work as a ${this.career}.`;
+//   }
+// }
+
+// class Student extends Person {
+//   constructor(s1) {
+//     super(s1);
+//   }
+
+//   job() {
+//     return `Currently I am ${this.career}`;
+//   }
+// }
+
+// const s1 = {
+//   name: "Sam",
+//   add: "USA",
+//   career: "Studying BIT",
+// };
+
+// const s1Info = new Student(s1);
+
+// console.log(s1Info.job());
+
+// const p1 = {
+//   name: "Subin",
+//   add: "Nayabazar",
+//   career: "Soft. Engineer",
+// };
+
+// const p2 = {
+//   name: "Sam",
+//   add: "Dhalko",
+//   career: "Civil Engineer",
+// };
+
+// const p3 = {
+//   name: "Spike",
+//   add: "Khusibu",
+//   career: "Doctor",
+// };
+
+// const p1Info = new Person(p1);
+
+// console.log(p1Info.job());
 
 // ==================================================================
