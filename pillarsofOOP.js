@@ -199,6 +199,8 @@ const subinObj = {
 
 // === Polymorphism ===
 
+// == Making many different class from one main object
+
 // class Living {
 //   constructor(name, add) {
 //     this.name = name;
@@ -263,5 +265,3 @@ const subinObj = {
 // const p1Info = new Person(p1);
 
 // console.log(p1Info.job());
-
-// ==================================================================

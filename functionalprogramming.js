@@ -6,14 +6,17 @@
 
 // === Immutable Data ===
 
-// Object.freeze({})
+// Freezing the data
+
+// Syntax-:
+// const objectName = Object.freeze(data);
 
 // const person = Object.freeze({
-//   name: "Subin",
-//   career: "Soft. Engineer",
+//   name: "Spike",
+//   career: "Soft. Eng.",
 // });
 
-// person.name = "Spike";
+// person.name = "Sam"; // The data will not be changed since it has been freezed
 
 // console.log(person);
 
@@ -21,66 +24,61 @@
 
 // === Pure Function ===
 
-// Example (Pure Function)
+// Functions that returns the same output based on the provided data, and will not affect memory or I/O.
+
+// Example-:
 // const add = (a, b) => {
 //   return a + b;
 // };
 
-// console.log(add(2, 4));
+// console.log(add(5, 6));
 
-// Example (Impure Function)
+// Impure Function
+
+// let total = 0;
 
 // const add = (a, b) => {
 //   total = a + b;
-//   return total;
+//   return total; // This affects the memory
 // };
 
-// console.log(add(2, 4));
+// console.log(add(5, 6));
 
 // ==============================================================
 
 // === First Class and High Order Functions ===
 
-// Any functions that takes function as an argument or return the functions
-
-// Eg. [].map(()=>{}) // map is considered as a first class or high order function
+// Any functions that take function as an arguments or return a function
 
 // const add = (a, b) => {
 //   return a + b;
 // };
 
-// const subs = (a, b) => {
+// const subtract = (a, b) => {
 //   return a - b;
-// };
-
-// const multiSqr = (val, exponent) => {
-//   return Math.pow(val, exponent);
 // };
 
 // const calculator = (func, x, y) => {
 //   return func(x, y);
 // };
 
+// const result = calculator(subtract, 2, 3);
+
+// console.log(result);
+
 // const calc2 = (a, b) => {
 //   const ttl = a + b;
 
-//   const multSqr = (exponent) => {
+//   const multiSqr = (exponent) => {
 //     return Math.pow(ttl, exponent);
 //   };
-//   return multSqr;
+
+//   return multiSqr;
 // };
 
-// const total = calc2(2, 3);
-// const data = total(2);
-
-// Shorthand
-// const data = calc2(2, 3)(2); // multiSqr returns as a function expecting a value
-
-// const result = calculator(add, 2, 3);
-// const result = calculator(subs, 12, 3);
+// const data = calc2(2, 3)(2); // (2, 3) = (a, b), (2) = exponent
 
 // console.log(data);
-// console.log(result);
 
 // ==============================================================
 
@@ -94,12 +92,7 @@
 //   return Math.pow(val, exponent);
 // };
 
-// // const calc3 = (a, b, c) => {
-// //   return multiSqr(add(a, b), c);
-// // };
-
-// // == Shorthand ==
-// const calc3 = (a, b, c) => multiSqr(add(a, b), c);
+// const calc3 = (a, b, c) => multiSqr(add(a, b), c); // Function Composition Method
 
 // console.log(calc3(2, 4, 2));
 
@@ -107,36 +100,34 @@
 
 // === Recursion ===
 
-// A function that calls itself from within
+// Function that calls itself from within
 
 // let i = 0;
+
 // const counter = () => {
 //   console.log(i++);
+//   if (i === 10) {
+//     return;
+//   }
 //   counter();
 // };
 
-// console.log(counter());
-
-// const nums = [23, 3453, 645, 756, 75];
+// counter();
+// console.log(i);
 
 // let sum = 0;
-
 // const totaling = (nums) => {
 //   sum += nums.pop();
+
 //   if (!nums.length) {
 //     return sum;
 //   }
+
 //   return totaling(nums);
 // };
 
+// const nums = [23, 3453, 645, 756, 75];
+
 // console.log(totaling(nums));
-
-// ==============================================================
-
-// === Immutable Data ===
-
-// ==============================================================
-
-// === Immutable Data ===
 
 // ==============================================================
